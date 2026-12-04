@@ -1,5 +1,9 @@
 name: build-arm64-custom
 
+# 一键构建定制版 FlClash v0.9.5 arm64 APK（手机浏览器建文件即可）：
+#   1) 关闭证书固定（可用系统/用户 CA 抓包）
+#   2) 通知栏 = “订阅名 · 本次累计上下行”，第二行保留实时速率，并去掉右上角时间戳
+# 未配签名密钥时 Gradle 自动回退 debug 签名（applicationId 加 .dev），可直接安装。
 on:
   workflow_dispatch:
   push:
@@ -22,6 +26,11 @@ jobs:
         with:
           fetch-depth: 0
           submodules: recursive
+
+      - name: 使用固定签名（让各次构建的 APK 签名一致，可覆盖安装）
+        run: |
+          mkdir -p "$HOME/.android"
+          echo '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' | base64 -d > "$HOME/.android/debug.keystore"
 
       - name: 应用定制补丁（关闭证书固定 + 通知累计流量）
         run: |
@@ -54,6 +63,7 @@ jobs:
           p.write_text(s2)
 
           # ===== 2) 通知栏显示“订阅名 · 本次累计上下行”（第二行保留实时速率）=====
+          # 2a) Traffic.kt：新增累计文本 totalText 与读取函数
           p = pathlib.Path('android/service/src/main/java/com/follow/clash/service/models/Traffic.kt')
           s = p.read_text()
           speed_anchor = 'val Traffic.speedText: String\n    get() = "${up.formatBytes}/s↑  ${down.formatBytes}/s↓"'
@@ -74,6 +84,7 @@ jobs:
           s = s.replace(func_anchor, total_func, 1)
           p.write_text(s)
 
+          # 2b) NotificationModule.kt：标题拼累计 + 关闭右侧时间戳
           p = pathlib.Path('android/service/src/main/java/com/follow/clash/service/modules/NotificationModule.kt')
           s = p.read_text()
           imp_anchor = 'import com.follow.clash.service.ServiceConfig\nimport com.follow.clash.service.SpeedTextReader'
