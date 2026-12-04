@@ -7,7 +7,6 @@ on:
   workflow_dispatch:
   push:
     tags: ['v*']
-    branches: ['ci/build-arm64-cmfa']  # TEMP: CI verification only
 
 env:
   FLUTTER_VERSION: '3.50.1'
