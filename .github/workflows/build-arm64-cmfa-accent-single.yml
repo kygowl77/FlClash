@@ -1,4 +1,4 @@
-name: build-arm64-cmfa-accent
+name: build-arm64-cmfa-accent-single
 
 # 定制版 FlClash arm64 构建。
 # 功能：通知栏复刻 CMFA 样式（subText 显示本次累计流量）+ 关闭证书固定 + 去除首次免责声明确认
@@ -297,6 +297,6 @@ jobs:
       - name: 上传 APK
         uses: actions/upload-artifact@v4
         with:
-          name: flclash-v${{ steps.meta.outputs.version }}-arm64-cmfa-accent
+          name: flclash-v${{ steps.meta.outputs.version }}-arm64-cmfa-accent-single
           path: dist/*.apk
           if-no-files-found: error
