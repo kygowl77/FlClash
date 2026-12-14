@@ -1,5 +1,5 @@
 name: build-arm64-cmfa-upstream
-run-name: 编译上游 ${{ inputs.upstream_tag || 'v0.9.6-pre.3+1' }}
+run-name: 编译上游 ${{ inputs.upstream_tag }}
 
 # 编译上游 concord-net/FlClash 指定 tag 的 arm64 APK，本仓库源码不改。
 # 定制：通知栏复刻 CMFA 样式 + 关闭证书固定 + 去除首次免责声明确认 + 固定签名，包名 com.follow.clash.my。
@@ -13,12 +13,10 @@ on:
         required: true
         default: 'v0.9.6-pre.3+1'
         type: string
-  push:
-    branches: ['ci/build-arm64-cmfa-upstream']
 
 env:
   UPSTREAM_REPO: concord-net/FlClash
-  UPSTREAM_TAG: ${{ inputs.upstream_tag || 'v0.9.6-pre.3+1' }}
+  UPSTREAM_TAG: ${{ inputs.upstream_tag }}
   APPLICATION_ID: com.follow.clash.my
   # 固定签名证书的 SHA-256，构建后校验，防止误用随机 debug key 导致无法覆盖安装。
   EXPECTED_CERT_SHA256: 1ca00782c5a43ce91a8f7596ef393ad8c3ec5635eef9784c0078396817b2c3ff
